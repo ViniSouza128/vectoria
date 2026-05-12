@@ -1,0 +1,19 @@
+# node
+node_modules/
+dist/
+.pnpm-store/
+*.log
+
+# rust / tauri
+src-tauri/target/
+src-tauri/gen/
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# misc
+*.local

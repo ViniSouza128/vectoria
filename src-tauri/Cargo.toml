@@ -1,0 +1,85 @@
+[package]
+name = "vectoria"
+version = "0.1.0"
+description = "Vectoria - Raster to vector for Windows 11."
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "vectoria_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# --- Tauri runtime ---
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-window-state = "2"
+
+# --- Serde + error ---
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+
+# --- Logging ---
+log = "0.4"
+env_logger = "0.11"
+
+# --- Image / pixel ---
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "tiff", "webp"] }
+
+# --- Color science (phase 1, k-means in Lab) ---
+palette = { version = "0.7", default-features = false, features = ["std"] }
+
+# --- Parallel pixel ops ---
+rayon = "1"
+
+# --- Vector tracing pipeline (phase 1) ---
+vtracer = "0.6"
+visioncortex = "0.8"
+kurbo = "0.11"
+resvg = "0.45"
+
+# --- Time ---
+chrono = { version = "0.4", features = ["serde"] }
+
+# --- Process-wide batch job cancellation flags ---
+once_cell = "1"
+
+# --- App data dirs ---
+dirs = "5"
+
+# --- Project file format (.vmproj) ---
+zip = { version = "2", default-features = false, features = ["deflate"] }
+ulid = { version = "1", features = ["serde"] }
+
+# --- Phase 5 export backends ---
+# printpdf for PDF emission; dxf for the CAD round-trip.
+# Both small (no native deps), so the release build stays under the
+# 30 MB budget.
+printpdf = { version = "0.7", default-features = false }
+dxf = "0.5"
+
+# Phase 1+ heavy deps. Kept commented until first use to keep build fast.
+# Uncomment incrementally as the corresponding code lands; leaving here so
+# the matrix of intended dependencies is visible up front.
+# imageproc       = "0.25"     # phase 2-3 (denoise, AA detection)
+# linfa           = "0.7"      # not used — custom Lloyd's needed (locks + weights). See DECISIONS 011.
+# linfa-clustering = "0.7"     # ditto
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true

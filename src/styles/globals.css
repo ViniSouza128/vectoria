@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * Win11 design tokens. Color values are listed for both light and dark
+ * themes. Theme switching is done by adding `data-theme="dark"` to the
+ * <html> element (see ~/theme/applyTheme.ts).
+ *
+ * The token set is intentionally small: surface, text, accent, border.
+ * Add new tokens only when a real component needs them.
+ */
+
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+  --radius-card: 8px;
+  --radius-control: 4px;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vm-bg: #f3f3f3;
+  --vm-surface: #ffffff;
+  --vm-surface-2: #fafafa;
+  --vm-surface-hover: #f5f5f5;
+  --vm-border: rgba(0, 0, 0, 0.08);
+  --vm-border-strong: rgba(0, 0, 0, 0.16);
+  --vm-text: #1a1a1a;
+  --vm-text-muted: #5d5d5d;
+  --vm-text-faint: #8a8a8a;
+  --vm-accent: #0067c0;
+  --vm-accent-hover: #1976d2;
+  --vm-accent-pressed: #004fa3;
+  --vm-accent-fg: #ffffff;
+  --vm-danger: #c42b1c;
+  --vm-success: #107c10;
+  --vm-warning: #b75109;
+  --vm-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vm-bg: #202020;
+  --vm-surface: #2b2b2b;
+  --vm-surface-2: #2f2f2f;
+  --vm-surface-hover: #3a3a3a;
+  --vm-border: rgba(255, 255, 255, 0.07);
+  --vm-border-strong: rgba(255, 255, 255, 0.16);
+  --vm-text: #f1f1f1;
+  --vm-text-muted: #c8c8c8;
+  --vm-text-faint: #8d8d8d;
+  --vm-accent: #4cc2ff;
+  --vm-accent-hover: #67caff;
+  --vm-accent-pressed: #3aa0d8;
+  --vm-accent-fg: #1a1a1a;
+  --vm-danger: #ff6b5e;
+  --vm-success: #6ccb5f;
+  --vm-warning: #fce100;
+  --vm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--vm-bg);
+  color: var(--vm-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allow text selection inside actually-textual elements. */
+p, span, h1, h2, h3, h4, h5, h6, code, pre, input, textarea, [data-selectable] {
+  user-select: text;
+}
+
+/* Win11-ish thin scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vm-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vm-border-strong);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--vm-text) 35%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track { background: transparent; }

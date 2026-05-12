@@ -1,0 +1,14 @@
+Copyright © 2026 Vinícius Souza. All Rights Reserved.
+
+This software and its source code are proprietary and confidential.
+No license is granted. Without prior written permission from the
+copyright holder, you may not copy, reproduce, distribute, modify,
+adapt, reverse-engineer, sublicense, sell, or otherwise exploit
+this software or any portion of it.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR
+ITS USE.
